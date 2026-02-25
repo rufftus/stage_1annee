@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <title>Contact - Tayfun Street Food</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="restaurant.html">Restaurant</a></li>
+                <li><a href="index.html">Menu</a>
+                    <ul>
+                        <li><a href="assiette.html">Plats</a></li>
+                        <li><a href="boisson.html">Boissons</a></li>
+                        <li><a href="dessert.html">Desserts</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <h1>Tayfun Street Food</h1>
+    </header>
+
+    <main class="contact-container">
+        <div class="contact-info">
+            <p><strong>Adresse :</strong> 123 Rue des Gourmands, Lyon</p>
+            <p><strong>Téléphone :</strong> 04 12 34 56 78</p>
+            <p><strong>Horaires :</strong> 11h - 23h, tous les jours</p>
+        </div>
+        <div id="map"></div>
+    </main>
+
+    <script>
+        const map = L.map('map').setView([45.766649, 4.830546], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        L.marker([45.766649, 4.830546]).addTo(map).bindPopup("Tayfun Street Food").openPopup();
+    </script>
+
+    <footer>
+        <p>&copy; 2025 Tayfun Street Food</p>
+    </footer>
+</body>
+
+</html>
